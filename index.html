@@ -9,7 +9,7 @@ main_class: home
       <img class="hero-logo" src="{{ '/assets/img/logo.png' | relative_url }}" alt="NanoFaaS" width="480" height="320">
     </picture>
     <h1>A minimal, modular Function-as-a-Service control plane.</h1>
-    <p class="lead">NanoFaaS registers, deploys and invokes containerized functions on Kubernetes or on a single host. The control plane is one reactive Java service, and everything beyond invocation is a module you choose at build time.</p>
+    <p class="lead">NanoFaaS registers, deploys and invokes containerized functions on Kubernetes or on a single host. Choose the <a href="{{ site.repo }}">Java</a> or <a href="{{ site.rust }}">Rust</a> control plane and select the modules you need at build time.</p>
     <div class="actions">
       <a class="btn btn-primary" href="#quick-start">Get started</a>
       <a class="btn btn-ghost" href="{{ site.repo }}">View on GitHub</a>
@@ -79,7 +79,7 @@ main_class: home
 <section class="section" id="quick-start">
   <div class="container">
     <h2>Quick start</h2>
-    <p class="section-lead">You need Java 25; if it is missing, Gradle downloads a JDK. Clone the <a href="{{ site.repo }}">repository</a> and open three terminals.</p>
+    <p class="section-lead">This example uses the <a href="{{ site.repo }}">Java control plane</a>. Gradle downloads a Java 25 JDK if needed. Clone the repository and open three terminals in its root directory.</p>
     <ol class="steps">
       <li>
         <h3>Start the control plane</h3>
@@ -338,14 +338,14 @@ functions:
 ./gradlew assembleRecipe -Precipe=recipes/edge-demo.yaml   # build artifacts and images
 ./gradlew publishRecipe  -Precipe=recipes/edge-demo.yaml   # build, then push to your registry
 {% endhighlight %}
-    <p>Start from <a href="{{ site.repo }}/blob/main/recipes/local-demo.yaml"><code>recipes/local-demo.yaml</code></a> or read the <a href="{{ site.repo }}/blob/main/docs/recipes.md">recipe guide</a>.</p>
+    <p>Start with the <a href="{{ site.platform }}/tree/main/recipes">platform recipes</a> for Java and Rust, or read the <a href="{{ site.repo }}/blob/main/docs/recipes.md">Java recipe guide</a>.</p>
   </div>
 </section>
 
 <section class="section" id="sdks">
   <div class="container">
     <h2>Write functions in any language</h2>
-    <p class="section-lead">A function is an HTTP service behind a small contract. SDKs make it a few lines; examples ship for every SDK language plus Bash.</p>
+    <p class="section-lead">A function is an HTTP service. The <a href="{{ site.functions }}">function catalog</a> includes examples for every SDK language and Bash.</p>
     <ul class="chips">
       <li>Java</li>
       <li>Python</li>
@@ -355,7 +355,7 @@ functions:
     </ul>
     <div class="actions" style="justify-content:flex-start">
       <a class="btn btn-primary" href="{{ site.repo }}/blob/main/docs/tutorial-function.md">Write a function</a>
-      <a class="btn btn-ghost" href="{{ site.repo }}/tree/main/sdks">Browse the SDKs</a>
+      <a class="btn btn-ghost" href="{{ site.sdks }}">Browse the SDKs</a>
     </div>
   </div>
 </section>

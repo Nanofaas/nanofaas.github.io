@@ -4,8 +4,12 @@ url: https://nanofaas.github.io
 baseurl: ""
 lang: en
 
-repo: https://github.com/Nanofaas/nanofaas
-docs: https://github.com/Nanofaas/nanofaas/tree/main/docs
+repo: https://github.com/Nanofaas/nanofaas-control-plane-java
+docs: https://github.com/Nanofaas/nanofaas-control-plane-java/tree/main/docs
+rust: https://github.com/Nanofaas/nanofaas-control-plane-rust
+sdks: https://github.com/Nanofaas/nanofaas-sdks
+functions: https://github.com/Nanofaas/nanofaas-functions
+platform: https://github.com/Nanofaas/nanofaas-platform
 nanolab: https://github.com/Nanofaas/nanolab
 datai: https://unimib-datai.github.io/datai-website/
 disco: https://www.disco.unimib.it/en
