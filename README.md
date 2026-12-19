@@ -1,6 +1,6 @@
 # nanofaas.github.io
 
-Website for [NanoFaaS](https://github.com/Nanofaas/nanofaas), served at <https://nanofaas.github.io>.
+Website for [NanoFaaS](https://github.com/Nanofaas/nanofaas-control-plane-java), served at <https://nanofaas.github.io>.
 GitHub Pages builds it with Jekyll on every push to `main`; there is no workflow to maintain.
 
 ## Preview locally

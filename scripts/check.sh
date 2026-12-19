@@ -132,7 +132,8 @@ PY
   enc=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1], safe=""))' "$url")
   grep -q '<meta property="og:type" content="article"' "$out" || fail "$slug: og:type is not article"
   grep -q 'property="article:published_time"' "$out" || fail "$slug: no article:published_time"
-  grep -q '<meta property="og:description" content="[^"]' "$out" || fail "$slug: empty og:description"
+  # Jekyll SEO can share this element with the Twitter description.
+  grep -Eq '<meta ([^>]+ )?property="og:description" content="[^"]' "$out" || fail "$slug: empty og:description"
   grep -q 'class="skip-link" href="#main"' "$out" || fail "$slug: skip link missing"
   for share in "linkedin.com/sharing/share-offsite/?url=$enc\"" "x.com/intent/post?url=$enc&amp;text=" \
                "bsky.app/intent/compose?text=" "%20$enc\"" "mailto:?subject=" "body=$enc\""; do

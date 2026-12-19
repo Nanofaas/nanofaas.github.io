@@ -227,8 +227,8 @@ url: https://nanofaas.github.io
 baseurl: ""
 lang: en
 
-repo: https://github.com/Nanofaas/nanofaas
-docs: https://github.com/Nanofaas/nanofaas/tree/main/docs
+repo: https://github.com/Nanofaas/nanofaas-control-plane-java
+docs: https://github.com/Nanofaas/nanofaas-control-plane-java/tree/main/docs
 nanolab: https://github.com/Nanofaas/nanolab
 
 markdown: kramdown
@@ -900,7 +900,7 @@ git commit -m "Polish layout after visual check" || true
 ````markdown
 # nanofaas.github.io
 
-Website for [NanoFaaS](https://github.com/Nanofaas/nanofaas), served at <https://nanofaas.github.io>.
+Website for [NanoFaaS](https://github.com/Nanofaas/nanofaas-control-plane-java), served at <https://nanofaas.github.io>.
 GitHub Pages builds it with Jekyll on every push to `main`; there is no workflow to maintain.
 
 ## Preview locally
