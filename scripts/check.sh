@@ -50,8 +50,8 @@ if grep -q 'CLI and Java example functions compile to GraalVM native executables
   fail "CLI does not ship as an image (README: services ship on Distroless)"
 fi
 n=$(grep -c 'class="module"' "$page" || true)
-test "$n" -eq 12 || fail "expected 12 module cards, found $n"
-for m in forecasting p2p-discovery; do grep -q "<code>$m</code>" "$page" || fail "module $m missing"; done
+test "$n" -eq 13 || fail "expected 13 module cards, found $n"
+for m in forecasting forecasting-wasm p2p-discovery; do grep -q "<code>$m</code>" "$page" || fail "module $m missing"; done
 grep -q 'containerd/crun' "$page" || fail "containerd/crun backend not mentioned"
 grep -q '/blob/main/LICENSE"' "$page" || fail "no link to the LICENSE file"
 
@@ -177,4 +177,10 @@ grep -qF "var REPO = 'https://github.com/Nanofaas/nanofaas.github.io';" "$new" |
 grep -qF "'/new/main/_posts?filename='" "$new" || fail "/blog/new/ does not open GitHub's new-file editor"
 if grep -q 'href="/blog/new/"' "$page" _site/blog/index.html; then fail "/blog/new/ must not be linked"; fi
 
+grep -q '/blob/main/README.md#quick-start"' "$page" || fail "canonical first invocation missing"
+grep -q 'href="/guides/"' "$page" || fail "guides missing from navigation"
+grep -q 'type="search"' _site/guides/index.html || fail "guide search missing"
+grep -q '/docs/operations/upgrade.md"' _site/guides/index.html || fail "upgrade guide missing"
+if grep -Eq ':functions:java:|schemaVersion: 2' "$page"; then fail "obsolete recipe or task"; fi
+python3 scripts/check-links.py
 echo "check ok"

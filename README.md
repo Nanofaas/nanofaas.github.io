@@ -1,13 +1,22 @@
 # nanofaas.github.io
 
 Website for [NanoFaaS](https://github.com/Nanofaas/nanofaas-control-plane-java), served at <https://nanofaas.github.io>.
-GitHub Pages builds it with Jekyll on every push to `main`; there is no workflow to maintain.
+GitHub Pages builds it with Jekyll on every push to `main`; PRs build a preview without deploying.
+
+## Review a pull request
+
+Download the `site-preview` artifact from the Site preview workflow within
+seven days. Extract it and serve its root with
+`python3 -m http.server 4000 --bind 127.0.0.1`. Visit the home page and
+`/guides/`. The workflow checks rendered local links, anchors and current
+Java guide paths against Java main. Merge new Java guides before linking
+them here. Pages remains the only publisher.
 
 ## Preview locally
 
 ```bash
 scripts/check.sh                      # builds _site/ in Docker and runs sanity checks
-python3 -m http.server 4000 -d _site  # then open http://localhost:4000
+python3 -m http.server 4000 --bind 127.0.0.1 -d _site  # then open http://localhost:4000
 ```
 
 With Ruby ≥ 3 installed you can instead run `bundle install && bundle exec jekyll serve`.
