@@ -24,7 +24,7 @@ echo hello
 ```
 MD
 
-docker run --rm -v "$PWD":/site -v nanofaas-site-bundle:/usr/local/bundle -w /site ruby:3.3 \
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/site -v nanofaas-site-bundle:/usr/local/bundle -w /site ruby:3.3 \
   sh -c 'bundle install --quiet && bundle exec jekyll build --quiet &&
          printf "collections_dir: .check-no-posts\ndestination: .check-site-no-posts\n" > /tmp/no-posts.yml &&
          bundle exec jekyll build --quiet --config _config.yml,/tmp/no-posts.yml'
