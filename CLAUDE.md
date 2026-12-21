@@ -2,7 +2,7 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-Jekyll site for NanoFaaS, published by GitHub Pages from `main` of `Nanofaas/nanofaas.github.io` (no Actions workflow; GitHub builds it with the `github-pages` gem, Jekyll 3.10).
+Jekyll site for NanoFaaS, published by GitHub Pages from `main` of `Nanofaas/nanofaas.github.io` (PR previews via Actions, publication via Pages; GitHub builds it with the `github-pages` gem, Jekyll 3.10).
 
 ## Commands
 
@@ -24,7 +24,7 @@ Headless Chrome screenshots with `--window-size` are misleading: the viewport is
 ## Content rules
 
 - Copy is sourced from the `Nanofaas/nanofaas` README; links point to `Nanofaas/nanofaas` (`main`) and `Nanofaas/nanolab`.
-- Module facts (list, defaults, requirements, conflicts) come from upstream `platform/modules/*/module.properties` and module READMEs, which are newer than the top-level README (12 modules, not 10). `check.sh` asserts 12 module cards; update it when upstream adds or removes one.
+- Module facts (list, defaults, requirements, conflicts) come from upstream `platform/modules/*/module.properties` and module READMEs, which are newer than the top-level README (13 modules). `check.sh` asserts 13 module cards; update it when upstream adds or removes one.
 - Do not describe NanoFaaS as a research platform and do not claim production readiness or high availability.
 - `docs/superpowers/` holds the design spec and plan; it is excluded from the build.
 

@@ -46,7 +46,7 @@ main_class: home
     <ul class="cards">
       <li class="card">
         <h3>Build-time modularity</h3>
-        <p>Twelve optional modules with declared defaults, requirements and conflicts, validated before a single task runs.</p>
+        <p>Thirteen optional modules with declared defaults, requirements and conflicts, validated before a single task runs.</p>
       </li>
       <li class="card">
         <h3>One API, three execution modes</h3>
@@ -79,62 +79,12 @@ main_class: home
 <section class="section" id="quick-start">
   <div class="container">
     <h2>Quick start</h2>
-    <p class="section-lead">This example uses the <a href="{{ site.repo }}">Java control plane</a>. Gradle downloads a Java 25 JDK if needed. Clone the repository and open three terminals in its root directory.</p>
-    <ol class="steps">
-      <li>
-        <h3>Start the control plane</h3>
-{% highlight bash %}
-./gradlew :control-plane:bootRun
-{% endhighlight %}
-      </li>
-      <li>
-        <h3>Start an example function on port 9090</h3>
-{% highlight bash %}
-./gradlew :functions:java:word-stats:bootRun --args='--server.port=9090'
-{% endhighlight %}
-      </li>
-      <li>
-        <h3>Build the CLI, register the function and invoke it</h3>
-{% highlight bash %}
-./gradlew :nanofaas-cli:installDist
-alias nanofaas="$PWD/clients/cli/build/install/nanofaas-cli/bin/nanofaas-cli"
-
-cat > word-stats.yaml <<'EOF'
-name: word-stats
-image: nanofaas/java-word-stats
-executionMode: EXTERNAL
-endpointUrl: http://localhost:9090/invoke
-EOF
-
-nanofaas fn apply -f word-stats.yaml
-nanofaas invoke word-stats -d '{"text": "to be or not to be", "topN": 2}'
-{% endhighlight %}
-        <p>The response:</p>
-{% highlight json %}
-{"executionId":"cf9360a6-…","status":"success","output":{"averageWordLength":2.17,"wordCount":6,"topWords":[{"count":2,"word":"be"},{"count":2,"word":"to"}],"uniqueWords":4},…}
-{% endhighlight %}
-      </li>
-    </ol>
-
-    <div class="two-col">
-      <div>
-        <h3>Asynchronous invocation</h3>
-        <p>Enqueue a call and get an execution ID straight away.</p>
-{% highlight bash %}
-nanofaas enqueue word-stats -d '{"text": "hello world"}'
-nanofaas exec get <executionId>
-{% endhighlight %}
-      </div>
-      <div>
-        <h3>Plain HTTP</h3>
-        <p>The CLI wraps the HTTP API, which you can also call directly.</p>
-{% highlight bash %}
-curl -X POST http://localhost:8080/v1/functions/word-stats:invoke \
-  -H 'Content-Type: application/json' -d '{"input": {"text": "hello"}}'
-{% endhighlight %}
-      </div>
+    <p class="section-lead">Count the words in “to be or not to be” with the Java core and an external HTTP function. You need Git, JDK 25 and two free ports. The example runs on loopback without Docker or Kubernetes.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="{{ site.repo }}/blob/main/README.md#quick-start">Run your first invocation</a>
+      <a class="btn btn-ghost" href="{{ '/guides/' | relative_url }}">Find a guide</a>
     </div>
-    <p>Next: run functions on <a href="{{ site.repo }}/blob/main/docs/quickstart.md">Kubernetes</a>, or <a href="{{ site.repo }}/blob/main/docs/tutorial-function.md">write your own function</a>.</p>
+    <p>Expect six words, four distinct. The walkthrough includes cleanup and connection checks.</p>
   </div>
 </section>
 
@@ -206,7 +156,7 @@ curl -X POST http://localhost:8080/v1/functions/word-stats:invoke \
 <section class="section" id="modules">
   <div class="container">
     <h2>Modules</h2>
-    <p class="section-lead">Twelve modules around a small core, picked at build time. Each one declares its defaults, requirements and conflicts, and an invalid selection fails before any task runs.</p>
+    <p class="section-lead">Thirteen modules around a small core, picked at build time. Each one declares its defaults, requirements and conflicts, and an invalid selection fails before any task runs.</p>
     <div class="module-groups">
       <h3>Queueing and admission</h3>
       <p class="group-note">Select both and they plug into one scheduler engine: pick the strategy at startup and switch it at runtime.</p>
@@ -230,7 +180,7 @@ curl -X POST http://localhost:8080/v1/functions/word-stats:invoke \
         <li class="module">
           <div class="module-head"><code>concurrency-control</code><span class="tag tag-default">Default</span></div>
           <p>Per-function concurrency governor with five policies: <code>FIXED</code>, <code>STATIC_PER_POD</code>, <code>ADAPTIVE_PER_POD</code>, <code>BUDGETED</code> (weighted max-min fair share of a platform budget) and <code>SOJOURN</code>.</p>
-          <p class="module-needs">Needs <code>async-queue</code> or <code>sync-queue</code></p>
+          <p class="module-needs">Needs <code>forecasting</code> and either <code>async-queue</code> or <code>sync-queue</code></p>
         </li>
       </ul>
       <h3>Deployment backends</h3>
@@ -257,11 +207,16 @@ curl -X POST http://localhost:8080/v1/functions/word-stats:invoke \
         </li>
         <li class="module">
           <div class="module-head"><code>p2p-discovery</code><span class="tag">Optional</span></div>
-          <p>Nodes find each other over SWIM gossip, measure latency, choose active neighbours and exchange messages, optionally sharing functions, images and resource usage. Sized for tens to a few hundred nodes.</p>
+          <p>Nodes find each other over SWIM gossip, measure latency, choose active neighbours and exchange messages, optionally sharing functions, images and resource usage. Discovery does not route invocations, replicate state or provide high availability.</p>
         </li>
         <li class="module">
-          <div class="module-head"><code>forecasting</code><span class="tag">Optional</span></div>
+          <div class="module-head"><code>forecasting</code><span class="tag tag-default">Default</span></div>
           <p>Forecasts each function's external arrival rate, either with an EWMA over fixed time windows or from an uploaded trace.</p>
+        </li>
+        <li class="module">
+          <div class="module-head"><code>forecasting-wasm</code><span class="tag">Optional</span></div>
+          <p>Run a custom forecasting algorithm in WebAssembly.</p>
+          <p class="module-needs">Needs <code>forecasting</code></p>
         </li>
       </ul>
       <h3>Operations</h3>
@@ -309,36 +264,17 @@ curl -X POST http://localhost:8080/v1/functions/word-stats:invoke \
         <p>Validation and preview need no Docker daemon, GraalVM or registry credentials, and the preview shows exactly what the build will use.</p>
       </div>
       <div>
-{% highlight yaml %}
-schemaVersion: 2
-name: edge-demo
-
-registry:
-  repository: ghcr.io/my-org
-  tag: "1.0.0"
-  platforms: [linux/amd64, linux/arm64]
-
-controlPlane:
-  modules: [async-queue, container-deployment-provider, build-metadata]
-  build:
-    mode: native
-
-functions:
-  - name: word-stats
-    sdk: java-lite
-    build: {mode: native}
-    container: {image: word-stats-java-lite}
+        <h3>Try the local demo</h3>
+        <p>Use the <a href="{{ site.platform }}/blob/main/recipes/local-demo.yaml">version 3 recipe</a> from the platform checkout. It combines a JVM control plane with two word-count functions. Assembly needs Docker.</p>
+{% highlight bash %}
+git clone https://github.com/Nanofaas/nanofaas.git
+cd nanofaas
+./gradlew validateRecipe -Precipe=recipes/local-demo.yaml
+./gradlew assembleRecipe -Precipe=recipes/local-demo.yaml
 {% endhighlight %}
+        <p>See <a href="{{ site.platform }}">platform prerequisites</a> and <a href="{{ site.platform }}/tree/main/recipes">Java and Rust recipes</a>.</p>
       </div>
     </div>
-    <h3>Four commands</h3>
-{% highlight bash %}
-./gradlew listRecipeFunctions                              # functions available to package
-./gradlew validateRecipe -Precipe=recipes/edge-demo.yaml   # validate and preview, builds nothing
-./gradlew assembleRecipe -Precipe=recipes/edge-demo.yaml   # build artifacts and images
-./gradlew publishRecipe  -Precipe=recipes/edge-demo.yaml   # build, then push to your registry
-{% endhighlight %}
-    <p>Start with the <a href="{{ site.platform }}/tree/main/recipes">platform recipes</a> for Java and Rust, or read the <a href="{{ site.repo }}/blob/main/docs/recipes.md">Java recipe guide</a>.</p>
   </div>
 </section>
 

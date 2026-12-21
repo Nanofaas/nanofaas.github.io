@@ -1,0 +1,62 @@
+---
+layout: default
+title: Documentation
+permalink: /guides/
+---
+<h1>Documentation</h1>
+<p>These guides track development on <code>main</code>. For a released Java build, use the
+  <a href="{{ site.repo }}/tree/v0.24.0/docs">v0.24.0 manual</a> or
+  <a href="{{ site.repo }}/tags">choose another tag</a>.
+  For a matched set of components, pin the <a href="{{ site.platform }}/blob/main/bom.yaml">platform BOM</a>.</p>
+{% assign docs = site.repo | append: '/blob/main/docs' %}
+<div id="filter" hidden>
+  <label for="query">Search guide titles and topics</label>
+  <input id="query" type="search" placeholder="Try rollback or CLI">
+  <span role="status" id="matches"></span>
+</div>
+<section>
+  <h2>Function developers</h2>
+  <ul>
+    <li><a href="{{ site.repo }}/blob/main/README.md#quick-start">First invocation</a> with the Java CLI and word-stats</li>
+    <li><a href="{{ docs }}/tutorial-function.md">Write a function</a> in Java, Python, Go, JavaScript or Rust</li>
+    <li><a href="{{ docs }}/function-definition.md">Function configuration</a> and manifest fields</li>
+    <li><a href="{{ docs }}/nanofaas-cli.md">CLI commands</a> for registration and invocation</li>
+  </ul>
+</section>
+<section>
+  <h2>Operators</h2>
+  <ul>
+    <li><a href="{{ docs }}/compatibility.md">Compatibility and API reference</a> for SDKs, architectures and generated OpenAPI</li>
+    <li><a href="{{ docs }}/control-plane.md">Server configuration and limits</a> including retries, timeouts, idempotency and persistence</li>
+    <li><a href="{{ docs }}/quickstart.md">Deployment</a> on Docker, Kubernetes or containerd</li>
+    <li><a href="{{ docs }}/operations/upgrade.md">Upgrade and rollback</a> with catalog backup and restore</li>
+    <li><a href="{{ docs }}/observability.md">Observability</a> and Prometheus metrics</li>
+  </ul>
+</section>
+<section>
+  <h2>Contributors</h2>
+  <ul>
+    <li><a href="{{ docs }}/architecture/module-boundaries-and-layout.md">Module architecture</a> and ownership</li>
+    <li><a href="{{ docs }}/testing.md">Build and test Java</a> and run integration checks</li>
+    <li><a href="{{ site.rust }}">Rust control plane</a> build and tests</li>
+    <li><a href="{{ site.sdks }}">SDK tests</a> and function generator</li>
+    <li><a href="{{ site.nanolab }}">NanoLab</a> benchmarks and validation workflows</li>
+  </ul>
+</section>
+<p><a href="{{ site.docs }}/README.md">Complete Java documentation index</a></p>
+<script>
+  const query = document.getElementById('query');
+  document.getElementById('filter').hidden = false;
+  query.addEventListener('input', () => {
+    const term = query.value.trim().toLowerCase();
+    let count = 0;
+    for (const section of document.querySelectorAll('main section')) {
+      for (const item of section.querySelectorAll('li')) {
+        item.hidden = !item.textContent.toLowerCase().includes(term);
+        if (!item.hidden) count++;
+      }
+      section.hidden = !section.querySelector('li:not([hidden])');
+    }
+    document.getElementById('matches').textContent = term ? count + ' matching guides' : '';
+  });
+</script>

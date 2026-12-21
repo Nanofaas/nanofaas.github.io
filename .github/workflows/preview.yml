@@ -1,0 +1,41 @@
+name: Site preview
+on: pull_request
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          path: site
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: Nanofaas/nanofaas-control-plane-java
+          ref: main
+          path: java
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /README.md
+            /LICENSE
+            /docs/*.md
+            /docs/operations/*.md
+            /docs/architecture/*.md
+          persist-credentials: false
+      - run: python3 -m pip install Pillow
+      - name: Build and verify the site
+        working-directory: site
+        env:
+          JAVA_GUIDES_ROOT: ${{ github.workspace }}/java
+        run: scripts/check.sh
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: site-preview
+          path: |
+            site/_site/
+            !site/_site/tutorials/zz-check-fixture.html
+          if-no-files-found: error
+          retention-days: 7
