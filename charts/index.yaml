@@ -2,6 +2,26 @@ apiVersion: v1
 entries:
   nanofaas:
   - apiVersion: v2
+    appVersion: 0.25.0
+    created: "2026-12-31T13:08:59.327314654+01:00"
+    dependencies:
+    - alias: hpa-metrics-adapter
+      condition: hpa-metrics-adapter.enabled
+      name: prometheus-adapter
+      repository: https://prometheus-community.github.io/helm-charts
+      version: 5.3.0
+    - condition: kube-state-metrics.enabled
+      name: kube-state-metrics
+      repository: https://prometheus-community.github.io/helm-charts
+      version: 8.3.0
+    description: Nanofaas control-plane + optional demo function registration
+    digest: bd81abc45c559e26cc30c2c5bc757080b207f645b43edef23a5ec2f459647479
+    name: nanofaas
+    type: application
+    urls:
+    - https://nanofaas.github.io/charts/nanofaas-0.25.0.tgz
+    version: 0.25.0
+  - apiVersion: v2
     appVersion: 0.24.0
     created: "2026-12-21T19:33:59.833699+01:00"
     dependencies:
@@ -21,4 +41,4 @@ entries:
     urls:
     - https://nanofaas.github.io/charts/nanofaas-0.24.0.tgz
     version: 0.24.0
-generated: "2026-12-21T19:33:59.831705+01:00"
+generated: "2026-12-31T13:08:59.324312576+01:00"
